@@ -1,13 +1,195 @@
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
+    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
+}
+.app {
+  width: 100%;
+  /* height: 100vh; */
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+}
+/* #e48005 */
+.logo {
+  background: #68b5f1;
+  width: 100%;
+  /* font-family: "Monoton";   */
+  font-family: "Poppins", Impact, Haettenschweiler, "Arial Narrow Bold",
+    sans-serif;
+  font-size: 8rem;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: large;
+}
+/* #a74504 */
+.form {
+  background: #0a7ec5;
+  width: 100%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: large;
+}
+/* #6b2c01 */
+.list {
+  background: #3f61b8;
+  color: white;
+  width: 100%;
+  display: flex;
+  flex-direction: column; /* stack content vertically (dropdown, list, etc.) */
+  padding: 1rem;
+  gap: 2rem;
+  box-sizing: border-box;
+  /* Remove fixed height to allow auto expansion */
+  height: auto;
+  min-height: 172px; /* optional: keeps initial look if few items */
+}
+
+.list ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 items per line */
+  gap: 10px; /* spacing between items */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.list li {
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  background: none; /* subtle contrast */
+}
+
+.list li span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap; /* helps long text wrap properly */
+}
+
+.list input[type="checkbox"] {
+  width: 18px;
+  cursor: pointer;
+}
+
+.delete {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #ffcccc;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.delete:hover {
+  transform: scale(1.2);
+  color: red;
+}
+
+/* Buttons and dropdown */
+.list select,
+button {
+  align-self: flex-end;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: none;
+  background: #fab948;
+  color: #333;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.list select:hover,
+button:hover {
+  transform: scale(1.2);
+  color: red;
+}
+
+/* Responsive grid */
+@media (max-width: 1024px) {
+  .list ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .list ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .list ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stats {
+  background: #0a7ec5;
+  height: 50px;
+  margin: 0%;
+  /* position: fixed; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: large;
+}
+.delete {
+  background: none;
+  border: none;
+}
+.form > button,
+input,
+select {
+  padding: 2px;
+  margin: 5px;
+  border-radius: 20px;
+  font-size: large;
+  border: none;
+}
+.form > button {
+  background: #253c74;
+  width: 50px;
+}
+.form select {
+  /* width: 50px; */
+  list-style: none;
+  /* width: 80%; */
+  overflow: scroll;
+  background-color: #fab948;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.2rem;
+  justify-content: center;
+  align-content: start;
+}
+.sort select {
+  /* list-style: none; */
+  /* width: 80%; */
+  /* overflow: scroll; */
+  /* margin-top: 300px; */
+  /* margin-left: 40%; */
+  background-color: #f0ebb2;
+  border: none;
+  margin: 0px;
+  /* display: flex;
+
+  justify-content: center;
+  align-content: start; */
 }
